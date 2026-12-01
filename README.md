@@ -13,6 +13,14 @@ brew install git-native-issuez
 haven't trusted. To trust only this formula instead of the whole tap, use
 `brew trust --formula eurozig/tap/git-native-issuez`.
 
+To build `git-native-issuez` from the latest `main` instead of installing a
+release (needs Zig, which Homebrew installs for the build):
+
+```sh
+brew install --HEAD git-native-issuez
+brew upgrade --fetch-HEAD git-native-issuez   # later, to update
+```
+
 ## Formulae
 
 | Formula | Description |
