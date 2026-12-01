@@ -8,6 +8,11 @@ class GitNativeIssuez < Formula
     strategy :github_latest
   end
 
+  head do
+    url "https://github.com/EuroZig/git-native-issuez.git", branch: "main"
+    depends_on "zig" => :build
+  end
+
   on_macos do
     depends_on macos: :ventura
 
@@ -33,6 +38,16 @@ class GitNativeIssuez < Formula
   end
 
   def install
+    if build.head?
+      # Built into a staging prefix laid out like the release archives, so
+      # the rest of install is the same for both. ReleaseSafe, like the
+      # releases. The global cache stays in the build directory (Zig 0.17
+      # has no --global-cache-dir; it reads the environment variable).
+      ENV["ZIG_GLOBAL_CACHE_DIR"] = buildpath/".zig-cache-global"
+      system "zig", "build", "--prefix", buildpath/"dist", "--release=safe", "--summary", "line"
+      cd buildpath/"dist"
+    end
+
     bin.install Dir["bin/*"]
     man1.install Dir["share/man/man1/*"]
     zsh_completion.install Dir["share/zsh/site-functions/*"]
@@ -52,7 +67,10 @@ class GitNativeIssuez < Formula
   end
 
   test do
-    assert_match "git-issue version #{version}", shell_output("#{bin}/git-issue version")
+    # HEAD builds report what git describe gives (0.6.0-22-g776aa047, or
+    # 0.6.0 on the tag), not Homebrew's HEAD-776aa04.
+    expected = build.head? ? /git-issue version \d+\.\d+\.\d+/ : "git-issue version #{version}"
+    assert_match expected, shell_output("#{bin}/git-issue version")
 
     system "git", "init", "--quiet"
     system "git", "config", "user.name", "Homebrew"
