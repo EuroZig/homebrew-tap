@@ -17,23 +17,23 @@ class GitNativeIssuez < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.8.0/git-native-issuez-0.8.0-full-aarch64-macos.tar.gz"
-      sha256 "3e8ced8d4304c6a7764124a3f96b8025df826d0b1e24baff382b367f1e9ff9b9"
+      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.9.0/git-native-issuez-0.9.0-full-aarch64-macos.tar.gz"
+      sha256 "de9ceaff2ceae38d52388eb2891a9fcd46779952c62fb0d775c6cfbf771b99af"
     end
     on_intel do
-      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.8.0/git-native-issuez-0.8.0-full-x86_64-macos.tar.gz"
-      sha256 "438fd928dd01acfd6aee5d79568a0aafaf946cb8f633da027c994a03d0d84a1b"
+      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.9.0/git-native-issuez-0.9.0-full-x86_64-macos.tar.gz"
+      sha256 "c6a7942b4b144530a2d9527e52576b82b9ec34a484bece62088f48616b3b2639"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.8.0/git-native-issuez-0.8.0-full-aarch64-linux.tar.gz"
-      sha256 "d368461716ea77d0752a4f42e1af1403adcae4e5196be0cfe638ecc2f357941a"
+      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.9.0/git-native-issuez-0.9.0-full-aarch64-linux.tar.gz"
+      sha256 "f3a2324a4b800e613aa75ca466ac597375c6f2f71a5999149920844ed942fe5b"
     end
     on_intel do
-      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.8.0/git-native-issuez-0.8.0-full-x86_64-linux.tar.gz"
-      sha256 "424eea2d8f79b100cf4b19a1c3bd4811b05397408d0ac201ef856cb3c5f364ef"
+      url "https://github.com/EuroZig/git-native-issuez/releases/download/v0.9.0/git-native-issuez-0.9.0-full-x86_64-linux.tar.gz"
+      sha256 "c0a34e465fd21e0d624ff53d30fb2a94f83bb8f7b50c86af005c6d291d07d577"
     end
   end
 
